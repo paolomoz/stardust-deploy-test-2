@@ -1,0 +1,100 @@
+<style>
+  footer.footer {
+    background: var(--navy);
+    color: rgb(255 255 255 / 80%);
+    padding: 56px 0 28px;
+  }
+
+  .footer .wrap {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .footer .cols {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  .footer h4 {
+    color: #fff;
+    font-family: var(--bold-font-family);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0 0 16px;
+  }
+
+  .footer a {
+    display: block;
+    color: rgb(255 255 255 / 75%);
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .footer a:hover { color: #fff; }
+
+  .footer .footbrand {
+    font-family: var(--bold-font-family);
+    font-weight: 700;
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+
+  .footer .footbrand .dot { color: var(--orange); }
+
+  .footer .blurb {
+    color: rgb(255 255 255 / 70%);
+    font-size: 14px;
+    max-width: 34ch;
+  }
+
+  .footer .legal {
+    border-top: 1px solid rgb(255 255 255 / 15%);
+    padding-top: 22px;
+    font-size: 13px;
+    color: rgb(255 255 255 / 60%);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 900px) {
+    .footer .cols { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+<div class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="footbrand">Card<span class="dot">Valet</span></div>
+        <p class="blurb">Control your debit and credit cards from your phone &mdash; powered by Fiserv.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="/benefits">Benefits</a>
+        <a href="/how-it-works">How It Works</a>
+        <a href="#download">Get the App</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="/about-us">About Us</a>
+        <a href="https://www.fiserv.com">Fiserv</a>
+        <a href="/privacy-notice">Privacy Notice</a>
+      </div>
+      <div>
+        <h4>Get Started</h4>
+        <a href="https://itunes.apple.com/us/app/cardvalet/id849898083?mt=8">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=com.fiservcardvalet.mobile.android">Google Play</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Fiserv, Inc., or its affiliates.</span>
+      <span>CardValet is powered by Fiserv, Inc. and activated through participating financial institutions.</span>
+    </div>
+  </div>
+</div>

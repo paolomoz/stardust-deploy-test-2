@@ -1,325 +1,223 @@
 /*
- * Copyright 2020 Adobe. All rights reserved.
- * This file is licensed to you under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License. You may obtain a copy
- * of the License at http://www.apache.org/licenses/LICENSE-2.0
+ * CardValet (on the Fiserv brand) — global foundation.
  *
- * Unless required by applicable law or agreed to in writing, software distributed under
- * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR REPRESENTATIONS
- * OF ANY KIND, either express or implied. See the License for the specific language
- * governing permissions and limitations under the License.
+ * FONTS: the prototype names proprietary, non-redistributable brand faces
+ * ("PP Formula", "Univers for Fiserv"). They cannot be self-hosted/shipped, so
+ * the brand renders in the prototype's own declared fallback (Arial). Because no
+ * brand woff2 is loaded there is no font swap and therefore zero CLS — the
+ * body.session gate is kept (harmless) but no @font-face is declared.
+ * See stardust/eds-conversion-log.md.
  */
 
 :root {
-  /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  /* type families — proprietary brand faces fall back to Arial (see note above) */
+  --heading-font-family: "PP Formula", "Univers Fiserv Bold", arial, sans-serif;
+  --body-font-family: "Univers Fiserv Light", "Univers Fiserv Regular", arial, sans-serif;
+  --bold-font-family: "Univers Fiserv Bold", arial, sans-serif;
 
-  /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+  /* type scale */
+  --heading-xxl: 56px;
+  --heading-xl: 44px;
+  --heading-lg: 32px;
+  --heading-md: 24px;
+  --body: 17px;
+  --body-sm: 15px;
+  --line-height-heading: 1.1;
+  --line-height-body: 1.6;
 
-  /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
+  /* color */
+  --color-bg: #fff;
+  --color-fg: #3c3c3c;
+  --color-accent: #002754;
+  --navy: #002754;
+  --ink: #3c3c3c;
+  --ink-soft: #4a4a4a;
+  --surface: #f0f0f0;
+  --border: #bbb;
+  --link: #237cb8;
+  --orange: #f60;
+  --white: #fff;
 
-  /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
+  /* spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 48px;
+  --spacing-2xl: 96px;
 
-  /* nav height */
-  --nav-height: 64px;
+  /* layout */
+  --section-padding: 64px;
+  --max-width: 1200px;
+  --radius: 16px;
+  --radius-xs: 3px;
+  --shadow-card: 0 4px 15px rgb(0 0 0 / 18%);
 }
 
-/* fallback fonts */
-@font-face {
-  font-family: roboto-condensed-fallback;
-  size-adjust: 88.82%;
-  src: local('Arial');
+/* reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-@font-face {
-  font-family: roboto-fallback;
-  size-adjust: 99.529%;
-  src: local('Arial');
-}
-
-@media (width >= 900px) {
-  :root {
-    /* body sizes */
-    --body-font-size-m: 18px;
-    --body-font-size-s: 16px;
-    --body-font-size-xs: 14px;
-
-    /* heading sizes */
-    --heading-font-size-xxl: 45px;
-    --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
-    --heading-font-size-m: 22px;
-    --heading-font-size-s: 20px;
-    --heading-font-size-xs: 18px;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  display: none;
   margin: 0;
-  background-color: var(--background-color);
-  color: var(--text-color);
+  font-family: arial, sans-serif;
+  font-size: var(--body);
+  line-height: var(--line-height-body);
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.session {
   font-family: var(--body-font-family);
-  font-size: var(--body-font-size-m);
-  line-height: 1.6;
 }
 
-body.appear {
+::selection {
+  background: var(--orange);
+  color: #fff;
+}
+
+img {
   display: block;
+  max-width: 100%;
+  height: auto;
 }
 
-header {
-  height: var(--nav-height);
-}
-
-header .header,
-footer .footer {
-  visibility: hidden;
-}
-
-header .header[data-block-status="loaded"],
-footer .footer[data-block-status="loaded"] {
-  visibility: visible;
+button {
+  font: inherit;
+  cursor: pointer;
 }
 
 h1,
 h2,
 h3,
-h4,
-h5,
-h6 {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+h4 {
   font-family: var(--heading-font-family);
+  line-height: var(--line-height-heading);
+  color: var(--navy);
+  margin: 0 0 0.5em;
   font-weight: 600;
-  line-height: 1.25;
-  scroll-margin: 40px;
 }
 
-h1 { font-size: var(--heading-font-size-xxl); }
-h2 { font-size: var(--heading-font-size-xl); }
-h3 { font-size: var(--heading-font-size-l); }
-h4 { font-size: var(--heading-font-size-m); }
-h5 { font-size: var(--heading-font-size-s); }
-h6 { font-size: var(--heading-font-size-xs); }
+h1 { font-size: var(--heading-xxl); }
+h2 { font-size: var(--heading-xl); }
 
-p,
-dl,
-ol,
-ul,
-pre,
-blockquote {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+h3 {
+  font-size: var(--heading-md);
+  font-family: var(--bold-font-family);
+  font-weight: 700;
 }
 
-code,
-pre {
-  font-size: var(--body-font-size-s);
-}
+p { margin: 0 0 1em; }
 
-pre {
-  padding: 16px;
-  border-radius: 8px;
-  background-color: var(--light-color);
-  overflow-x: auto;
-  white-space: pre;
-}
-
-main > div {
-  margin: 40px 16px;
-}
-
-input,
-textarea,
-select,
-button {
-  font: inherit;
-}
-
-/* links */
-a:any-link {
-  color: var(--link-color);
+a {
+  color: var(--link);
   text-decoration: none;
-  overflow-wrap: break-word;
 }
 
-a:hover {
-  color: var(--link-hover-color);
-  text-decoration: underline;
+/* EDS section scaffold — `.section` (specificity) overrides the hide rule below.
+   Undecorated `main > div` and the brief `div[data-status]` decorate window stay hidden. */
+.section {
+  display: block;
 }
 
-/* buttons */
-p.button-wrapper {
-  margin: 12px 0;
+.section > .default-content,
+.section > .block-content {
+  display: block;
 }
 
-a.button:any-link,
-button.button {
-  box-sizing: border-box;
+main > div,
+.has-template,
+div[data-status] {
+  display: none;
+}
+
+/* chrome elements are injected as static fragments after LCP */
+header,
+footer {
+  display: block;
+}
+
+/* ---- global button system (EDS strong/em conventions) ---- */
+a.btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  max-width: 100%;
-  margin: 0;
-  border: 2px solid transparent;
-  border-radius: 2.4em;
-  padding: 0.5em 1.2em;
-  font: inherit;
-  font-weight: 500;
-  line-height: 1.25;
+  gap: 8px;
+  font-family: var(--bold-font-family);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 14px 28px;
+  border-radius: var(--radius-xs);
   text-decoration: none;
+  border: 2px solid transparent;
   cursor: pointer;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-a.button[aria-disabled="true"],
-button.button:disabled {
-  cursor: not-allowed;
-  pointer-events: none;
+/* <strong><a> → primary: navy fill */
+a.btn-primary {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
 }
 
-a.button.primary,
-button.button.primary {
-  border-color: var(--text-color);
-  background-color: var(--text-color);
-  color: var(--background-color);
+a.btn-primary:hover {
+  background: #013a7a;
+  border-color: #013a7a;
 }
 
-a.button.primary:hover,
-a.button.primary:focus-visible,
-button.button.primary:hover,
-button.button.primary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
-  color: var(--light-color);
+/* <em><a> → secondary: outline */
+a.btn-secondary {
+  background: transparent;
+  color: var(--navy);
+  border-color: var(--navy);
 }
 
-a.button.primary[aria-disabled="true"],
-a.button.primary[aria-disabled="true"]:hover,
-a.button.primary[aria-disabled="true"]:focus-visible,
-button.button.primary:disabled,
-button.button.primary:disabled:hover,
-button.button.primary:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
+a.btn-secondary:hover {
+  background: var(--navy);
+  color: #fff;
 }
 
-a.button.secondary,
-button.button.secondary {
-  border-color: var(--text-color);
-  background-color: transparent;
-  color: var(--text-color);
+/* <em><strong><a> → accent: white fill, for dark/navy surfaces ("on navy") */
+a.btn-accent {
+  background: #fff;
+  color: var(--navy);
+  border-color: #fff;
 }
 
-a.button.secondary:hover,
-a.button.secondary:focus-visible,
-button.button.secondary:hover,
-button.button.secondary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--light-color);
-  color: var(--dark-color);
+a.btn-accent:hover {
+  background: var(--surface);
+  border-color: var(--surface);
 }
 
-a.button.secondary[aria-disabled="true"],
-a.button.secondary[aria-disabled="true"]:hover,
-a.button.secondary[aria-disabled="true"]:focus-visible,
-button.button.secondary:disabled,
-button.button.secondary:disabled:hover,
-button.button.secondary:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
+.btn-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
 }
 
-/* high-impact call-to-action */
-a.button.accent,
-button.button.accent {
-  border-color: var(--link-color);
-  background-color: var(--link-color);
-  color: var(--background-color);
-}
-
-a.button.accent:hover,
-a.button.accent:focus-visible,
-button.button.accent:hover,
-button.button.accent:focus-visible {
-  border-color: var(--link-hover-color);
-  background-color: var(--link-hover-color);
-}
-
-a.button.accent[aria-disabled="true"],
-a.button.accent[aria-disabled="true"]:hover,
-a.button.accent[aria-disabled="true"]:focus-visible,
-button.button.accent:disabled,
-button.button.accent:disabled:hover,
-button.button.accent:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
-}
-
-main img {
-  max-width: 100%;
-  width: auto;
-  height: auto;
-}
-
-.icon {
-  display: inline-block;
-  height: 24px;
-  width: 24px;
-}
-
-.icon img {
-  height: 100%;
-  width: 100%;
-}
-
-/* sections */
-main > .section {
-  margin: 40px 0;
-}
-
-main > .section > div {
-  max-width: 1200px;
-  margin: auto;
-  padding: 0 24px;
-}
-
-main > .section:first-of-type {
-  margin-top: 0;
-}
-
-@media (width >= 900px) {
-  main > .section > div {
-    padding: 0 32px;
+@media (width <= 900px) {
+  :root {
+    --heading-xxl: 40px;
+    --heading-xl: 32px;
+    --section-padding: 48px;
   }
 }
 
-/* section metadata */
-main .section.light,
-main .section.highlight {
-  background-color: var(--light-color);
-  margin: 0;
-  padding: 40px 0;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
 }

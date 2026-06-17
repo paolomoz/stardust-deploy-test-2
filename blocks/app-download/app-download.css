@@ -1,0 +1,76 @@
+.app-download {
+  padding: var(--section-padding) 0;
+}
+
+.app-download .wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.app-download .split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.app-download .eyebrow {
+  font-family: var(--bold-font-family);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin: 0 0 14px;
+}
+
+.app-download .lead {
+  font-size: 20px;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+.app-download .media img {
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.app-download .appbadges {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.app-download .appbadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #000;
+  color: #fff;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-family: var(--bold-font-family);
+  font-size: 14px;
+}
+
+.app-download .appbadge svg {
+  flex: none;
+}
+
+.app-download .appbadge small {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  opacity: 0.8;
+  font-family: var(--body-font-family);
+}
+
+@media (width <= 900px) {
+  .app-download .split {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

@@ -1,0 +1,59 @@
+.benefits {
+  background: var(--surface);
+  padding: var(--section-padding) 0;
+}
+
+.benefits .wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.benefits .section-head {
+  max-width: 62ch;
+  margin-bottom: 40px;
+}
+
+.benefits .eyebrow {
+  font-family: var(--bold-font-family);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin: 0 0 14px;
+}
+
+.benefits .section-head h2 {
+  margin: 0;
+}
+
+.benefits .cardgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.benefits .card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.benefits .card h3 {
+  margin-bottom: 0.5em;
+}
+
+.benefits .card ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.benefits .card li {
+  margin-bottom: 6px;
+}
+
+.benefits .card p {
+  font-size: var(--body-sm);
+}
