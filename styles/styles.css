@@ -1,17 +1,68 @@
 /*
  * CardValet (on the Fiserv brand) — global foundation.
  *
- * FONTS: the prototype names proprietary, non-redistributable brand faces
- * ("PP Formula", "Univers for Fiserv"). They cannot be self-hosted/shipped, so
- * the brand renders in the prototype's own declared fallback (Arial). Because no
- * brand woff2 is loaded there is no font swap and therefore zero CLS — the
- * body.session gate is kept (harmless) but no @font-face is declared.
- * See stardust/eds-conversion-log.md.
+ * ============================================================================
+ * ⚠️  FONT LICENSING REQUIRED BEFORE GOING LIVE  ⚠️
+ * ----------------------------------------------------------------------------
+ * The self-hosted faces below are PROPRIETARY, COMMERCIAL fonts:
+ *   • "PP Formula"          — Pangram Pangram Foundry (commercial)
+ *   • "Univers for Fiserv"  — Monotype, custom Fiserv cut (commercial)
+ * They are self-hosted here for brand-faithful fidelity, but redistributing
+ * them on a public domain requires a valid WEBFONT/EMBEDDING LICENSE.
+ * DO NOT publish to production (aem.live) until Fiserv confirms the license
+ * covers self-hosting on the served domain. If licensing cannot be confirmed,
+ * remove styles/fonts/*.woff2 + these @font-face rules and the stacks fall
+ * back to "Arial Narrow"/Arial. See styles/fonts/LICENSING.md.
+ * ============================================================================
  */
 
+/* Brand fonts — see licensing alert above. */
+@font-face {
+  font-family: "PP Formula";
+  src: url("/styles/fonts/pp-formula-narrow-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Univers Fiserv Light";
+  src: url("/styles/fonts/univers-fiserv-light.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Univers Fiserv Regular";
+  src: url("/styles/fonts/univers-fiserv-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Univers Fiserv Bold";
+  src: url("/styles/fonts/univers-fiserv-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Metric-matched system fallback: rename the @font-face "Arial" so any `arial`
+   in a stack picks up Univers Light's line box → zero CLS on the body.session
+   swap. Values computed from univers-fiserv-light.woff2 vs Arial (upm 2048,
+   xAvg 904). Display headings use a condensed "Arial Narrow" fallback instead. */
+@font-face {
+  font-family: Arial;
+  src: local("Arial");
+  size-adjust: 121.2%;
+  ascent-override: 81.6%;
+  descent-override: 20.63%;
+  line-gap-override: 0%;
+}
+
 :root {
-  /* type families — proprietary brand faces fall back to Arial (see note above) */
-  --heading-font-family: "PP Formula", "Univers Fiserv Bold", arial, sans-serif;
+  /* type families — proprietary brand faces self-hosted above (license required).
+     Display stack falls back to a CONDENSED face ("Arial Narrow") to preserve
+     PP Formula's narrow proportions if the webfonts are absent/blocked. */
+  --heading-font-family: "PP Formula", "Univers Fiserv Bold", "Arial Narrow", arial, sans-serif;
   --body-font-family: "Univers Fiserv Light", "Univers Fiserv Regular", arial, sans-serif;
   --bold-font-family: "Univers Fiserv Bold", arial, sans-serif;
 
